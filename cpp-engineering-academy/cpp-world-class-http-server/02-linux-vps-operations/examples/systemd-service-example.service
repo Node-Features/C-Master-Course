@@ -1,0 +1,16 @@
+[Unit]
+Description=Cpp Academy HTTP Server
+After=network.target
+
+[Service]
+Type=simple
+User=cppserver
+WorkingDirectory=/opt/cpp-academy-server
+ExecStart=/opt/cpp-academy-server/server
+Restart=on-failure
+RestartSec=3
+Environment=PORT=8080
+Environment=LOG_LEVEL=info
+
+[Install]
+WantedBy=multi-user.target
